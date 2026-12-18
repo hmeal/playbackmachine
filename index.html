@@ -2,7 +2,7 @@
 <html lang="ru" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
 <title>Drum Backing Track</title>
 
 <link rel="manifest" href="manifest.json">
@@ -12,13 +12,12 @@
 <meta name="apple-mobile-web-app-title" content="Drum Backing">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 
 <style>
-  /* ---------- THEME TOKENS ---------- */
   :root[data-theme="dark"] {
     --bg: #15161a;
-    --bg-2: #1c1e24;
     --surface: #23262e;
     --surface-2: #2a2e38;
     --line: #343844;
@@ -29,13 +28,12 @@
     --accent: #e8c98f;
     --accent-2: #b89a6a;
     --accent-ink: #2a2318;
-    --accent-glow: rgba(232, 201, 143, 0.25);
+    --accent-glow: rgba(232, 201, 143, 0.35);
     --danger: #e87a6a;
     --shadow: rgba(0, 0, 0, 0.5);
   }
   :root[data-theme="light"] {
     --bg: #f2ede3;
-    --bg-2: #eae3d4;
     --surface: #fbf8f1;
     --surface-2: #f4efe4;
     --line: #ddd4c2;
@@ -46,264 +44,244 @@
     --accent: #b8843f;
     --accent-2: #96682c;
     --accent-ink: #fbf8f1;
-    --accent-glow: rgba(184, 132, 63, 0.25);
+    --accent-glow: rgba(184, 132, 63, 0.35);
     --danger: #c25a45;
     --shadow: rgba(80, 60, 30, 0.15);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { overscroll-behavior: none; }
+  html, body { overscroll-behavior: none; height: 100%; }
 
   body {
     font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
     background: var(--bg);
-    min-height: 100vh;
-    min-height: 100dvh;
     color: var(--text);
-    display: flex; align-items: center; justify-content: center;
-    padding: 16px;
-    padding-top: max(16px, env(safe-area-inset-top));
-    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
     transition: background-color 0.25s, color 0.25s;
   }
 
   .app {
-    width: 100%; max-width: 720px;
+    width: 100%;
+    max-width: 480px;
+    height: calc(100dvh - 16px);
+    max-height: 900px;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 24px;
-    box-shadow: 0 20px 50px var(--shadow);
-    transition: background-color 0.25s, border-color 0.25s;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 12px 32px var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
   }
 
   /* ---------- HEADER ---------- */
   .header {
     display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 22px;
+    flex-shrink: 0;
   }
   .brand {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 0.95rem; font-weight: 700;
-    letter-spacing: 0.02em;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.9rem; font-weight: 700;
   }
   .brand-icon {
-    width: 28px; height: 28px;
-    border-radius: 8px;
+    width: 26px; height: 26px;
+    border-radius: 7px;
     background: var(--accent);
     display: flex; align-items: center; justify-content: center;
-    font-size: 15px;
+    font-size: 14px;
     color: var(--accent-ink);
   }
   .theme-btn {
-    width: 40px; height: 40px;
-    border-radius: 10px;
+    width: 34px; height: 34px;
+    border-radius: 9px;
     border: 1px solid var(--line);
     background: var(--surface-2);
     color: var(--text-dim);
-    font-size: 18px;
+    font-size: 15px;
     cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     transition: all 0.2s;
+    touch-action: manipulation;
   }
-  .theme-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
+  .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
 
   /* ---------- SECTION ---------- */
-  .section { margin-bottom: 20px; }
-  .section-head {
-    display: flex; align-items: baseline; justify-content: space-between;
-    margin-bottom: 10px;
-  }
+  .section { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
   .section-label {
-    font-size: 0.72rem;
+    font-size: 0.65rem;
     text-transform: uppercase;
     letter-spacing: 0.14em;
     color: var(--text-faint);
     font-weight: 700;
   }
-  .section-hint {
-    font-size: 0.72rem;
-    color: var(--text-faint);
-  }
 
-  /* ---------- STYLE GRID ---------- */
-  .styles {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
-    gap: 6px;
-  }
-  .style-btn {
-    padding: 12px 6px;
-    border: 1px solid var(--line);
+  /* ---------- STYLE SELECT ---------- */
+  .style-select {
+    width: 100%;
+    padding: 11px 38px 11px 14px;
     border-radius: 10px;
+    border: 1px solid var(--line);
     background: var(--surface-2);
-    color: var(--text-dim);
+    color: var(--text);
     font-family: inherit;
-    font-size: 0.76rem;
+    font-size: 0.92rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.18s;
-    min-height: 54px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239ca0ac' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
     touch-action: manipulation;
-    text-align: center;
-    line-height: 1.2;
+    min-height: 44px;
   }
-  .style-btn:hover {
-    border-color: var(--line-2);
-    color: var(--text);
-    transform: translateY(-1px);
-  }
-  .style-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
-    font-weight: 700;
-    box-shadow: 0 4px 14px var(--accent-glow);
-  }
-  .style-btn .bpm-tag {
-    font-size: 0.62rem;
-    font-weight: 500;
-    opacity: 0.65;
-    letter-spacing: 0.02em;
-  }
+  .style-select:focus { outline: none; border-color: var(--accent); }
 
-  /* ---------- PRESET CHIPS ---------- */
-  .presets {
-    display: flex;
+  /* ---------- PRESETS (2 columns × 4 rows) ---------- */
+  .presets-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 6px;
-    flex-wrap: wrap;
   }
-  .preset-chip {
-    padding: 8px 14px;
+  .preset-btn {
+    padding: 10px 8px;
     border: 1px solid var(--line);
-    border-radius: 20px;
-    background: transparent;
+    border-radius: 9px;
+    background: var(--surface-2);
     color: var(--text-dim);
     font-family: inherit;
     font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s;
+    min-height: 44px;
     touch-action: manipulation;
-    min-height: 36px;
-    display: flex; align-items: center; gap: 6px;
+    text-align: center;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-  .preset-chip:hover {
-    border-color: var(--line-2);
-    color: var(--text);
-  }
-  .preset-chip.active {
+  .preset-btn:hover { border-color: var(--line-2); color: var(--text); }
+  .preset-btn.active {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-ink);
+    font-weight: 700;
   }
-  .preset-chip .num {
-    font-size: 0.68rem;
-    opacity: 0.55;
-    font-weight: 500;
-  }
-  .preset-chip.active .num { opacity: 0.65; }
 
-  /* ---------- FILLS ---------- */
-  .fills {
-    display: flex;
+  /* ---------- FILLS (3 в ряд) ---------- */
+  .fills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 6px;
-    flex-wrap: wrap;
   }
-  .fill-chip {
-    flex: 1;
-    min-width: 130px;
-    padding: 11px 14px;
+  .fill-btn {
+    padding: 8px 4px;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 9px;
     background: var(--surface-2);
     color: var(--text-dim);
     font-family: inherit;
-    font-size: 0.8rem;
+    font-size: 0.68rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s;
-    touch-action: manipulation;
     min-height: 44px;
-    display: flex; align-items: center; justify-content: space-between;
+    touch-action: manipulation;
+    text-align: center;
+    line-height: 1.15;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-  .fill-chip:hover { border-color: var(--line-2); color: var(--text); }
-  .fill-chip.active {
+  .fill-btn:hover { border-color: var(--line-2); color: var(--text); }
+  .fill-btn.active {
     background: var(--surface);
     border-color: var(--accent);
     color: var(--accent);
     box-shadow: inset 0 0 0 1px var(--accent);
-  }
-  .fill-chip .badge {
-    font-size: 0.65rem;
-    padding: 2px 7px;
-    border-radius: 10px;
-    background: var(--line);
-    color: var(--text-faint);
-  }
-  .fill-chip.active .badge {
-    background: var(--accent);
-    color: var(--accent-ink);
+    font-weight: 700;
   }
 
   /* ---------- TEMPO ---------- */
-  .tempo-row { display: flex; align-items: center; gap: 14px; }
-  input[type="range"] {
-    flex: 1;
-    -webkit-appearance: none;
-    height: 4px;
-    border-radius: 2px;
-    background: var(--line-2);
-    outline: none;
+  .tempo-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tempo-btn {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1.3rem;
+    font-weight: 700;
     cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
     touch-action: manipulation;
+    transition: all 0.15s;
+    flex-shrink: 0;
+    line-height: 1;
   }
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: 3px solid var(--surface);
-    box-shadow: 0 2px 8px var(--accent-glow);
-    cursor: pointer;
-  }
-  input[type="range"]::-moz-range-thumb {
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: 3px solid var(--surface);
-    cursor: pointer;
-  }
-  .tempo-val {
-    min-width: 74px; text-align: right;
-    font-size: 1.5rem; font-weight: 700;
+  .tempo-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .tempo-btn:active { transform: scale(0.94); }
+  .tempo-display {
+    flex: 1;
+    text-align: center;
+    font-size: 1.45rem;
+    font-weight: 700;
     color: var(--text);
     font-variant-numeric: tabular-nums;
+    min-width: 0;
   }
-  .tempo-val .unit {
+  .tempo-display .unit {
     font-size: 0.68rem;
     color: var(--text-faint);
     font-weight: 600;
-    margin-left: 3px;
+    margin-left: 4px;
+  }
+
+  /* ---------- BEAT STRIP (круглые индикаторы) ---------- */
+  .beat-strip {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 2px 0;
+  }
+  .beat-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--line-2);
+    transition: background 0.08s, transform 0.08s, box-shadow 0.08s;
+  }
+  .beat-dot.active {
+    background: var(--accent);
+    transform: scale(1.35);
+    box-shadow: 0 0 10px var(--accent-glow);
   }
 
   /* ---------- TRANSPORT ---------- */
   .transport {
-    display: flex; gap: 10px;
-    padding-top: 20px;
-    margin-top: 4px;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+    padding-top: 10px;
     border-top: 1px solid var(--line);
   }
   .play-btn {
-    flex: 1;
+    width: 100%;
     padding: 16px;
     border: none;
     border-radius: 12px;
@@ -319,120 +297,96 @@
     transition: all 0.15s;
     box-shadow: 0 6px 20px var(--accent-glow);
   }
-  .play-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
-  .play-btn:active { transform: translateY(0); }
+  .play-btn:hover { filter: brightness(1.05); }
+  .play-btn:active { transform: scale(0.98); }
   .play-btn.playing {
     background: var(--surface-2);
     color: var(--accent);
     box-shadow: inset 0 0 0 1px var(--accent);
   }
-  .stop-btn {
-    padding: 16px 22px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: transparent;
-    color: var(--text-dim);
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    min-height: 56px;
-    min-width: 80px;
-    touch-action: manipulation;
-    transition: all 0.15s;
-  }
-  .stop-btn:hover:not(:disabled) {
-    border-color: var(--danger);
-    color: var(--danger);
-  }
-  .stop-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
-  /* ---------- BEAT STRIP ---------- */
-  .beat-strip {
-    display: flex; gap: 6px;
-    justify-content: center;
-    margin-top: 18px;
-  }
-  .beat-dot {
-    width: 28px; height: 5px;
-    border-radius: 3px;
-    background: var(--line-2);
-    transition: background 0.08s, transform 0.08s;
-  }
-  .beat-dot.active {
-    background: var(--accent);
-    transform: scaleY(1.4);
-  }
-
-  /* ---------- STATUS ---------- */
   .status {
     display: flex; align-items: center; justify-content: space-between;
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-    font-size: 0.75rem;
+    font-size: 0.68rem;
     color: var(--text-faint);
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
   }
   .status .led {
     display: inline-block;
-    width: 7px; height: 7px;
+    width: 6px; height: 6px;
     border-radius: 50%;
     background: var(--line-2);
-    margin-right: 8px;
+    margin-right: 6px;
     vertical-align: middle;
     transition: all 0.2s;
   }
   .status .led.on {
     background: var(--accent);
-    box-shadow: 0 0 10px var(--accent);
+    box-shadow: 0 0 8px var(--accent);
   }
-  .status .val {
-    color: var(--text-dim);
-    font-weight: 600;
-  }
+  .status .val { color: var(--text-dim); font-weight: 600; }
 
-  /* ---------- PWA BUTTONS ---------- */
+  /* ---------- PWA ---------- */
   .install-btn {
     position: fixed;
-    top: max(14px, env(safe-area-inset-top));
-    right: 14px;
-    padding: 9px 16px;
+    top: max(10px, env(safe-area-inset-top));
+    right: 10px;
+    padding: 7px 13px;
     background: var(--surface);
     color: var(--text);
     border: 1px solid var(--line-2);
-    border-radius: 10px;
+    border-radius: 9px;
     font-family: inherit;
-    font-weight: 600; font-size: 0.75rem;
+    font-weight: 600; font-size: 0.7rem;
     cursor: pointer;
     display: none;
-    align-items: center; gap: 8px;
     z-index: 1000;
     touch-action: manipulation;
-    box-shadow: 0 6px 18px var(--shadow);
+    box-shadow: 0 4px 12px var(--shadow);
   }
-  .install-btn.show { display: flex; }
+  .install-btn.show { display: block; }
 
   .update-banner {
     position: fixed;
-    bottom: max(14px, env(safe-area-inset-bottom));
+    bottom: max(10px, env(safe-area-inset-bottom));
     left: 50%; transform: translateX(-50%);
-    padding: 10px 20px;
+    padding: 9px 18px;
     background: var(--accent);
     color: var(--accent-ink);
-    border-radius: 20px;
+    border-radius: 18px;
     font-family: inherit;
-    font-weight: 700; font-size: 0.8rem;
+    font-weight: 700; font-size: 0.75rem;
     cursor: pointer;
     display: none; z-index: 1000;
     box-shadow: 0 6px 20px var(--accent-glow);
   }
   .update-banner.show { display: block; }
 
-  @media (max-width: 520px) {
-    .app { padding: 18px; }
-    .styles { grid-template-columns: repeat(3, 1fr); }
-    .tempo-val { font-size: 1.25rem; min-width: 66px; }
-    .fill-chip { min-width: 100%; }
+  /* ---------- COMPACT FOR SMALL SCREENS ---------- */
+  @media (max-height: 760px) {
+    .app { padding: 12px; gap: 9px; }
+    .brand { font-size: 0.85rem; }
+    .brand-icon { width: 22px; height: 22px; font-size: 12px; }
+    .theme-btn { width: 30px; height: 30px; font-size: 13px; }
+    .style-select { padding: 9px 36px 9px 12px; font-size: 0.88rem; min-height: 40px; }
+    .preset-btn { min-height: 36px; font-size: 0.72rem; padding: 8px 6px; }
+    .fill-btn { min-height: 38px; font-size: 0.64rem; padding: 6px 3px; }
+    .tempo-btn { width: 40px; height: 40px; font-size: 1.15rem; }
+    .tempo-display { font-size: 1.25rem; }
+    .play-btn { min-height: 50px; padding: 12px; font-size: 0.95rem; }
+    .status { font-size: 0.62rem; padding-top: 6px; }
+    .section-label { font-size: 0.6rem; }
+  }
+  @media (max-height: 640px) {
+    .app { padding: 10px; gap: 7px; }
+    .section { gap: 4px; }
+    .preset-btn { min-height: 32px; font-size: 0.66rem; padding: 6px 4px; }
+    .fill-btn { min-height: 34px; font-size: 0.6rem; padding: 5px 3px; }
+    .tempo-btn { width: 36px; height: 36px; font-size: 1.1rem; }
+    .tempo-display { font-size: 1.15rem; }
+    .play-btn { min-height: 44px; padding: 10px; font-size: 0.9rem; }
+    .beat-dot { width: 10px; height: 10px; }
   }
 </style>
 </head>
@@ -445,49 +399,33 @@
   <div class="header">
     <div class="brand">
       <div class="brand-icon">🥁</div>
-      <div>Drum Backing Track</div>
+      <div>Drum Backing</div>
     </div>
-    <button class="theme-btn" id="themeBtn" title="Toggle theme">☀</button>
+    <button class="theme-btn" id="themeBtn" title="Theme">☀</button>
   </div>
 
   <div class="section">
-    <div class="section-head">
-      <div class="section-label">Стиль</div>
-      <div class="section-hint" id="styleHint">10 стилей</div>
-    </div>
-    <div class="styles" id="styles"></div>
+    <div class="section-label">Стиль</div>
+    <select class="style-select" id="styleSelect"></select>
   </div>
 
   <div class="section">
-    <div class="section-head">
-      <div class="section-label">Грув</div>
-      <div class="section-hint" id="presetHint">8 пресетов</div>
-    </div>
-    <div class="presets" id="presets"></div>
+    <div class="section-label">Грув</div>
+    <div class="presets-grid" id="presetsGrid"></div>
   </div>
 
   <div class="section">
-    <div class="section-head">
-      <div class="section-label">Перебивка</div>
-      <div class="section-hint">играет каждый 4-й такт</div>
-    </div>
-    <div class="fills" id="fills"></div>
+    <div class="section-label">Перебивка</div>
+    <div class="fills-grid" id="fillsGrid"></div>
   </div>
 
   <div class="section">
-    <div class="section-head">
-      <div class="section-label">Темп</div>
-      <div class="section-hint">BPM</div>
-    </div>
+    <div class="section-label">Темп</div>
     <div class="tempo-row">
-      <input type="range" id="tempo" min="40" max="220" value="100" step="1">
-      <div class="tempo-val"><span id="tempoValue">100</span><span class="unit">BPM</span></div>
+      <button class="tempo-btn" id="bpmDown" aria-label="Decrease BPM">−</button>
+      <div class="tempo-display"><span id="tempoValue">100</span><span class="unit">BPM</span></div>
+      <button class="tempo-btn" id="bpmUp" aria-label="Increase BPM">+</button>
     </div>
-  </div>
-
-  <div class="transport">
-    <button class="play-btn" id="playBtn">▶ Играть</button>
-    <button class="stop-btn" id="stopBtn" disabled>■</button>
   </div>
 
   <div class="beat-strip" id="beatStrip">
@@ -495,9 +433,12 @@
     <div class="beat-dot"></div><div class="beat-dot"></div>
   </div>
 
-  <div class="status">
-    <div><span class="led" id="led"></span><span class="val" id="info">Готов</span></div>
-    <div class="val" id="statusRight">—</div>
+  <div class="transport">
+    <button class="play-btn" id="playBtn">▶ Играть</button>
+    <div class="status">
+      <div><span class="led" id="led"></span><span class="val" id="info">Готов</span></div>
+      <div class="val" id="statusRight">—</div>
+    </div>
   </div>
 </div>
 
@@ -563,7 +504,7 @@ let noiseBuffer, noiseBufferLong, noiseBufferShort;
 let isPlaying = false;
 let currentStyle = 'rock';
 let currentPreset = 0;
-let currentFill = 1; // 0 = none, 1 = fill A, 2 = fill B
+let currentFill = 1;
 let currentBPM = 100;
 let schedulerTimer = null;
 let nextNoteTime = 0;
@@ -601,7 +542,6 @@ function initAudio() {
     return;
   }
   audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
   masterGain = audioCtx.createGain();
   masterGain.gain.value = 0.85;
   masterGain.connect(audioCtx.destination);
@@ -620,30 +560,22 @@ function initAudio() {
   noiseBufferShort = makeNoise(audioCtx, 0.15);
 }
 
-// ============================================================
-//  DRUM SYNTHS — richer, warmer
-// ============================================================
 function playKick(time, gain = 1, pitch = 'normal') {
   const osc = audioCtx.createOscillator();
   const g = audioCtx.createGain();
   osc.type = 'sine';
-
   let startFreq, midFreq, endFreq, decay;
   if (pitch === 'deep')    { startFreq = 140; midFreq = 45; endFreq = 32; decay = 0.55; }
   else if (pitch === 'tight') { startFreq = 200; midFreq = 70; endFreq = 45; decay = 0.28; }
   else if (pitch === 'soft') { startFreq = 130; midFreq = 55; endFreq = 40; decay = 0.35; gain *= 0.75; }
   else                     { startFreq = 165; midFreq = 52; endFreq = 38; decay = 0.42; }
-
   osc.frequency.setValueAtTime(startFreq, time);
   osc.frequency.exponentialRampToValueAtTime(midFreq, time + 0.06);
   osc.frequency.exponentialRampToValueAtTime(endFreq, time + 0.26);
-
   g.gain.setValueAtTime(0, time);
   g.gain.linearRampToValueAtTime(gain, time + 0.003);
   g.gain.exponentialRampToValueAtTime(0.001, time + decay);
-
   osc.connect(g).connect(dryGain);
-
   if (pitch !== 'soft') {
     const click = audioCtx.createBufferSource();
     click.buffer = noiseBufferShort;
@@ -655,7 +587,6 @@ function playKick(time, gain = 1, pitch = 'normal') {
     click.connect(cf).connect(cg).connect(dryGain);
     click.start(time); click.stop(time + 0.03);
   }
-
   osc.start(time); osc.stop(time + decay + 0.05);
 }
 
@@ -664,7 +595,6 @@ function playSnare(time, gain = 0.75, kind = 'acoustic') {
   const isRim = kind === 'rim';
   const isHeavy = kind === 'heavy';
   if (isRim) {
-    // rimshot — короткий щелчок
     const osc = audioCtx.createOscillator();
     const g = audioCtx.createGain();
     osc.type = 'triangle';
@@ -674,7 +604,6 @@ function playSnare(time, gain = 0.75, kind = 'acoustic') {
     g.gain.exponentialRampToValueAtTime(0.001, time + 0.06);
     osc.connect(g).connect(dryGain);
     osc.start(time); osc.stop(time + 0.08);
-
     const noise = audioCtx.createBufferSource();
     noise.buffer = noiseBufferShort;
     const bp = audioCtx.createBiquadFilter();
@@ -686,10 +615,8 @@ function playSnare(time, gain = 0.75, kind = 'acoustic') {
     noise.start(time); noise.stop(time + 0.04);
     return;
   }
-
   const gScale = isHeavy ? 1.15 : (isBrush ? 0.65 : 1);
   gain *= gScale;
-
   const noise = audioCtx.createBufferSource();
   noise.buffer = noiseBuffer;
   const bp = audioCtx.createBiquadFilter();
@@ -704,7 +631,6 @@ function playSnare(time, gain = 0.75, kind = 'acoustic') {
   noise.connect(bp).connect(np).connect(ng);
   ng.connect(dryGain);
   ng.connect(convolver);
-
   if (!isBrush) {
     const bodyFreqs = isHeavy ? [205, 245] : [185, 225];
     bodyFreqs.forEach((f, i) => {
@@ -728,7 +654,6 @@ function playSnare(time, gain = 0.75, kind = 'acoustic') {
     osc.connect(og).connect(dryGain);
     osc.start(time); osc.stop(time + 0.1);
   }
-
   noise.start(time); noise.stop(time + noiseDecay + 0.03);
 }
 
@@ -744,19 +669,16 @@ function playHiHat(time, gain = 0.22, kind = 'closed', gainScale = 1) {
   bp.frequency.value = kind === 'ride' ? 7500 : 9000;
   bp.Q.value = kind === 'ride' ? 1.0 : 1.5;
   const g = audioCtx.createGain();
-
   let dur;
   if (kind === 'open') dur = 0.30;
   else if (kind === 'pedal') dur = 0.04;
   else if (kind === 'ride') dur = 0.45;
   else if (kind === 'crash') dur = 1.6;
   else dur = 0.06;
-
   const attack = kind === 'ride' ? 0.008 : (kind === 'crash' ? 0.005 : 0.001);
   g.gain.setValueAtTime(0, time);
   g.gain.linearRampToValueAtTime(gain, time + attack);
   g.gain.exponentialRampToValueAtTime(0.001, time + dur);
-
   noise.connect(hp).connect(bp).connect(g);
   g.connect(dryGain);
   g.connect(convolver);
@@ -773,14 +695,10 @@ function playTom(time, gain = 0.5, pitch = 90) {
   g.gain.setValueAtTime(0, time);
   g.gain.linearRampToValueAtTime(gain, time + 0.003);
   g.gain.exponentialRampToValueAtTime(0.001, time + 0.4);
-
   const lp = audioCtx.createBiquadFilter();
   lp.type = 'lowpass'; lp.frequency.value = 1400;
-
   osc.connect(lp).connect(g).connect(dryGain);
   osc.start(time); osc.stop(time + 0.45);
-
-  // Tom attack noise
   const noise = audioCtx.createBufferSource();
   noise.buffer = noiseBufferShort;
   const nf = audioCtx.createBiquadFilter();
@@ -793,16 +711,9 @@ function playTom(time, gain = 0.5, pitch = 90) {
 }
 
 // ============================================================
-//  PATTERN FORMAT
+//  PATTERN PARSER
 // ============================================================
-// Each pattern is an object with arrays of length 16 (16th notes per bar)
-// Instruments: kick, snare, hihat, ride, crash, tom1 (hi), tom2 (mid), tom3 (lo)
-// Values: 0 = rest, 1 = normal, 2 = accent, 'g' = ghost (soft snare),
-//         'o' = open hihat, 'p' = pedal hihat, 'r' = rim
-
-// Compact builder — helper for readability
 function P(str) {
-  // str = "x---x---x---x---" — 16 chars: x=hit, X=accent, g=ghost, o=open, p=pedal, r=rim, r=ride, c=crash, -=rest
   const arr = [];
   for (let i = 0; i < 16; i++) {
     const ch = str[i] || '-';
@@ -813,60 +724,55 @@ function P(str) {
     else if (ch === 'p') arr.push('p');
     else if (ch === 'r') arr.push('r');
     else if (ch === 'c') arr.push('c');
-    else if (ch === 'R') arr.push('R'); // ride accent
+    else if (ch === 'R') arr.push('R');
     else arr.push(0);
   }
   return arr;
 }
 
 // ============================================================
-//  STYLES — 10 styles × 8 presets × 2 fills
+//  STYLES
 // ============================================================
 const STYLES = {
   rock: {
-    label: 'Rock',
-    bpm: [110, 150],
+    label: 'Rock', bpm: [110, 150],
     presets: [
       { name: 'Basic', kick: P('x---x---x---x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Driving', kick: P('x---x---x---x-x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Half-time', kick: P('x-------x-------'), snare: P('--------x-------'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Double kick', kick: P('x-x-x-x-x-x-x-x-'), snare: P('----x-------x---'), hihat: P('x---x---x---x---'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'DblKick', kick: P('x-x-x-x-x-x-x-x-'), snare: P('----x-------x---'), hihat: P('x---x---x---x---'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Groove', kick: P('x--x--x-x--x--x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Rock 16th', kick: P('x-x-x-x-x-x-x-x-'), snare: P('----X-------X---'), hihat: P('xxxxxxxxxxxxxxxx'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: '16th', kick: P('x-x-x-x-x-x-x-x-'), snare: P('----X-------X---'), hihat: P('xxxxxxxxxxxxxxxx'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Shuffle', kick: P('x---x---x---x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Slamming', kick: P('x--xx--xx--xx--x'), snare: P('----X-------X---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
     ],
     fills: [
-      { name: 'Tom roll',  kick: P('x---x-----------'), snare: P('--------x---x---'), hihat: P('x-x-x-----------'), tom1: P('-----------xx---'), tom2: P('-------------xx-'), tom3: P('--------------x-'), crash: P('----------------'), ride: P('----------------') },
+      { name: 'Tom roll', kick: P('x---x-----------'), snare: P('--------x---x---'), hihat: P('x-x-x-----------'), tom1: P('-----------xx---'), tom2: P('-------------xx-'), tom3: P('--------------x-'), crash: P('----------------'), ride: P('----------------') },
       { name: 'Snare rush', kick: P('x---x-----------'), snare: P('----x---x-x-xxxx'), hihat: P('x-x-x-----------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
     ]
   },
-
   pop: {
-    label: 'Pop',
-    bpm: [90, 130],
+    label: 'Pop', bpm: [90, 130],
     presets: [
-      { name: 'Basic 4/4', kick: P('x---x---x---x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Top 40', kick: P('x---x---x-x-x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'Basic', kick: P('x---x---x---x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'Top40', kick: P('x---x---x-x-x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Ballad', kick: P('x-------x-------'), snare: P('----x-------x---'), hihat: P('x---x---x---x---'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Dance', kick: P('x---x---x---x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Syncopated', kick: P('x--x--x-x--x--x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'Sync', kick: P('x--x--x-x--x--x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Halftime', kick: P('x-------x-------'), snare: P('--------x-------'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Driving', kick: P('x-x-x-x-x-x-x-x-'), snare: P('----x-------x---'), hihat: P('x---x---x---x---'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Offbeat', kick: P('x---x---x---x---'), snare: P('----x-------x---'), hihat: P('-x-x-x-x-x-x-x-x'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
     ],
     fills: [
       { name: 'Snare build', kick: P('x---x-----------'), snare: P('----x---x-x-xxxx'), hihat: P('x-x-x-----------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Tom fill',  kick: P('x---x-----------'), snare: P('----------------'), hihat: P('x-x-x-----------'), tom1: P('--------xx------'), tom2: P('----------xx----'), tom3: P('------------xxxx'), crash: P('c---------------'), ride: P('----------------') }
+      { name: 'Tom fill', kick: P('x---x-----------'), snare: P('----------------'), hihat: P('x-x-x-----------'), tom1: P('--------xx------'), tom2: P('----------xx----'), tom3: P('------------xxxx'), crash: P('c---------------'), ride: P('----------------') }
     ]
   },
-
   blues: {
-    label: 'Blues',
-    bpm: [70, 120],
+    label: 'Blues', bpm: [70, 120],
     presets: [
       { name: 'Shuffle', kick: P('x---x---x---x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Shuffle 2', kick: P('x--x----x--x----'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'Shuffle2', kick: P('x--x----x--x----'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Slow', kick: P('x-------x-------'), snare: P('----x-------x---'), hihat: P('x---x---x---x---'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Jump', kick: P('x-x-x-x-x-x-x-x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Ride', kick: P('x---x---x---x---'), snare: P('----x-------x---'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('r-r-r-r-r-r-r-r-') },
@@ -875,92 +781,82 @@ const STYLES = {
       { name: 'Funky', kick: P('x--x--x-x--x--x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
     ],
     fills: [
-      { name: 'Shuffle fill', kick: P('x---x-----------'), snare: P('----x---x---xxxx'), hihat: P('x-x-x-----------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Tom shuffle', kick: P('x---x-----------'), snare: P('----------------'), hihat: P('x-x-x-----------'), tom1: P('--------xx------'), tom2: P('----------xx----'), tom3: P('------------xx--'), crash: P('c---------------'), ride: P('----------------') }
+      { name: 'Shuffle', kick: P('x---x-----------'), snare: P('----x---x---xxxx'), hihat: P('x-x-x-----------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'Tom', kick: P('x---x-----------'), snare: P('----------------'), hihat: P('x-x-x-----------'), tom1: P('--------xx------'), tom2: P('----------xx----'), tom3: P('------------xx--'), crash: P('c---------------'), ride: P('----------------') }
     ]
   },
-
   funk: {
-    label: 'Funk',
-    bpm: [90, 120],
+    label: 'Funk', bpm: [90, 120],
     presets: [
       { name: 'Classic', kick: P('x--x--x-x--x--x-'), snare: P('----x--g----x--g'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'In the Pocket', kick: P('x---x--x-x--x---'), snare: P('----x--g----x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'Pocket', kick: P('x---x--x-x--x---'), snare: P('----x--g----x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'P-Funk', kick: P('x--x-x--x--x-x--'), snare: P('----x--g----x--g'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: '16th Hat', kick: P('x--x--x-x--x--x-'), snare: P('----x--g----x--g'), hihat: P('xxxxxxxxxxxxxxxx'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: '16thHat', kick: P('x--x--x-x--x--x-'), snare: P('----x--g----x--g'), hihat: P('xxxxxxxxxxxxxxxx'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Latin', kick: P('x--x--x-x--x--x-'), snare: P('----x--g----x--g'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('r-r-r-r-r-r-r-r-') },
-      { name: 'Open Hat', kick: P('x--x--x-x--x--x-'), snare: P('----x--g----x--g'), hihat: P('x-x-o-x-x-x-o-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Ghost Note', kick: P('x-----x-x-----x-'), snare: P('--g-x--g--g-x--g'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'OpenHat', kick: P('x--x--x-x--x--x-'), snare: P('----x--g----x--g'), hihat: P('x-x-o-x-x-x-o-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'Ghost', kick: P('x-----x-x-----x-'), snare: P('--g-x--g--g-x--g'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Breakbeat', kick: P('x--x--x---x-x---'), snare: P('----x--g--x---x-'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
     ],
     fills: [
-      { name: 'Funk roll', kick: P('x--x------------'), snare: P('----x--g--x-x-xx'), hihat: P('x-x-x-x---------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Latin fill', kick: P('x--x------------'), snare: P('----x-----------'), hihat: P('x-x-x-----------'), tom1: P('--------xx--xx--'), tom2: P('----------xx--xx'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
+      { name: 'Roll', kick: P('x--x------------'), snare: P('----x--g--x-x-xx'), hihat: P('x-x-x-x---------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'Latin', kick: P('x--x------------'), snare: P('----x-----------'), hihat: P('x-x-x-----------'), tom1: P('--------xx--xx--'), tom2: P('----------xx--xx'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
     ]
   },
-
   metal: {
-    label: 'Metal',
-    bpm: [140, 200],
+    label: 'Metal', bpm: [140, 200],
     presets: [
-      { name: 'Double kick', kick: P('x-x-x-x-x-x-x-x-'), snare: P('----x-------x---'), hihat: P('x---x---x---x---'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'DblKick', kick: P('x-x-x-x-x-x-x-x-'), snare: P('----x-------x---'), hihat: P('x---x---x---x---'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Thrash', kick: P('x-x-x-x-x-x-x-x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Blast beat', kick: P('xxxxxxxxxxxxxxxx'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Half-time', kick: P('x-------x-------'), snare: P('--------x-------'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'Blast', kick: P('xxxxxxxxxxxxxxxx'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'Halftime', kick: P('x-------x-------'), snare: P('--------x-------'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Groove', kick: P('x--x--x-x--x--x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Skank', kick: P('x-x---x-x-x---x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'D-beat', kick: P('x---x-x-x---x-x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Gallop', kick: P('x-x-x--x-x-x--x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
     ],
     fills: [
-      { name: 'Tom cascade', kick: P('x-x-x-----------'), snare: P('----x-----------'), hihat: P('x-x-x-----------'), tom1: P('--------xxxx----'), tom2: P('------------xxxx'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Blast fill', kick: P('xxxxxxxxxxxxxxxx'), snare: P('----x-x-x-x-xxxx'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
+      { name: 'Cascade', kick: P('x-x-x-----------'), snare: P('----x-----------'), hihat: P('x-x-x-----------'), tom1: P('--------xxxx----'), tom2: P('------------xxxx'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'Blast', kick: P('xxxxxxxxxxxxxxxx'), snare: P('----x-x-x-x-xxxx'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
     ]
   },
-
   jazz: {
-    label: 'Jazz',
-    bpm: [90, 140],
+    label: 'Jazz', bpm: [90, 140],
     presets: [
       { name: 'Swing', kick: P('x-------x-------'), snare: P('----g---g---g---'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('r-r-r-r-r-r-r-r-') },
-      { name: 'Brush swing', kick: P('----------------'), snare: P('----g-g-g---g-g-'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('r-r-r-r-r-r-r-r-') },
-      { name: 'Fast swing', kick: P('x-------x-------'), snare: P('----g---g---g---'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('r-R-r-R-r-R-r-R-') },
+      { name: 'Brush', kick: P('----------------'), snare: P('----g-g-g---g-g-'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('r-r-r-r-r-r-r-r-') },
+      { name: 'Fast', kick: P('x-------x-------'), snare: P('----g---g---g---'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('r-R-r-R-r-R-r-R-') },
       { name: 'Waltz', kick: P('x---x---x---x---'), snare: P('----g---g---g---'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('r-r-r-r-r-r-r-r-') },
       { name: 'Ballad', kick: P('x-------x-------'), snare: P('----g-------g---'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('r-r-r-r-r-r-r-r-') },
-      { name: 'Latin Jazz', kick: P('x--x----x--x----'), snare: P('----g---g---g--g'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('r-r-r-r-r-r-r-r-') },
+      { name: 'Latin', kick: P('x--x----x--x----'), snare: P('----g---g---g--g'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('r-r-r-r-r-r-r-r-') },
       { name: 'Bebop', kick: P('x-------x---x---'), snare: P('----g-g-g---g---'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('r-R-r-R-r-R-r-R-') },
       { name: 'Modern', kick: P('x-------x-------'), snare: P('----g-g--g--g---'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('r-r-R-r-r-r-R-r-') }
     ],
     fills: [
-      { name: 'Swing fill', kick: P('x---------------'), snare: P('----g---g-x-x-xx'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('r-r-r-----------') },
-      { name: 'Tom jazzy', kick: P('x---------------'), snare: P('----g-----------'), hihat: P('----------------'), tom1: P('--------xx------'), tom2: P('----------xx----'), tom3: P('------------xx--'), crash: P('c---------------'), ride: P('r-r-r-----------') }
+      { name: 'Swing', kick: P('x---------------'), snare: P('----g---g-x-x-xx'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('r-r-r-----------') },
+      { name: 'Tom', kick: P('x---------------'), snare: P('----g-----------'), hihat: P('----------------'), tom1: P('--------xx------'), tom2: P('----------xx----'), tom3: P('------------xx--'), crash: P('c---------------'), ride: P('r-r-r-----------') }
     ]
   },
-
   latin: {
-    label: 'Latin',
-    bpm: [90, 130],
+    label: 'Latin', bpm: [90, 130],
     presets: [
       { name: 'Bossa', kick: P('x--x--x-x--x--x-'), snare: P('--r-r---r-r-r---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Samba', kick: P('x-x-x-x-x-x-x-x-'), snare: P('--r-r-r-r-r-r---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Rumba', kick: P('x--x--x-x--x--x-'), snare: P('----r---r---r---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Salsa', kick: P('x--x----x--x----'), snare: P('--r---r---r---r-'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Merengue', kick: P('x-x-x-x-x-x-x-x-'), snare: P('----r---r---r---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Cha-cha', kick: P('x--x--x-x--x--x-'), snare: P('----r---r---r---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'Meren', kick: P('x-x-x-x-x-x-x-x-'), snare: P('----r---r---r---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'ChaCha', kick: P('x--x--x-x--x--x-'), snare: P('----r---r---r---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Mambo', kick: P('x--x--x-x--x--x-'), snare: P('--r-r---r-r-r---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Afro-Cuban', kick: P('x--x--x-x--x--x-'), snare: P('--r-r-r-r-r-r-r-'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
+      { name: 'AfroCub', kick: P('x--x--x-x--x--x-'), snare: P('--r-r-r-r-r-r-r-'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
     ],
     fills: [
-      { name: 'Latin roll', kick: P('x--x------------'), snare: P('--r-r-r-r-x-x-xx'), hihat: P('x-x-x-----------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Toms latin', kick: P('x--x------------'), snare: P('--r-r-----------'), hihat: P('x-x-x-----------'), tom1: P('--------xx--xx--'), tom2: P('----------xx--xx'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
+      { name: 'Roll', kick: P('x--x------------'), snare: P('--r-r-r-r-x-x-xx'), hihat: P('x-x-x-----------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'Toms', kick: P('x--x------------'), snare: P('--r-r-----------'), hihat: P('x-x-x-----------'), tom1: P('--------xx--xx--'), tom2: P('----------xx--xx'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
     ]
   },
-
   reggae: {
-    label: 'Reggae',
-    bpm: [70, 100],
+    label: 'Reggae', bpm: [70, 100],
     presets: [
-      { name: 'One Drop', kick: P('----x-------x---'), snare: P('----r-------r---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'OneDrop', kick: P('----x-------x---'), snare: P('----r-------r---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Steppers', kick: P('x---x---x---x---'), snare: P('----r-------r---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Rockers', kick: P('x---x-x-x---x-x-'), snare: P('----r-------r---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Dub', kick: P('----x-------x---'), snare: P('--------r-------'), hihat: P('x---x---x---x---'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
@@ -970,47 +866,43 @@ const STYLES = {
       { name: 'Rub-a-dub', kick: P('----x---x---x---'), snare: P('----r-------r---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
     ],
     fills: [
-      { name: 'Dub fill', kick: P('----x-------x---'), snare: P('----------------'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c-------c-------'), ride: P('----------------') },
-      { name: 'Snare roll', kick: P('----x-----------'), snare: P('----r---r-x-x-xx'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
+      { name: 'Dub', kick: P('----x-------x---'), snare: P('----------------'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c-------c-------'), ride: P('----------------') },
+      { name: 'Snare', kick: P('----x-----------'), snare: P('----r---r-x-x-xx'), hihat: P('----------------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
     ]
   },
-
   hiphop: {
-    label: 'Hip-Hop',
-    bpm: [80, 110],
+    label: 'Hip-Hop', bpm: [80, 110],
     presets: [
-      { name: 'Boom Bap', kick: P('x--x--x-x--x--x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'BoomBap', kick: P('x--x--x-x--x--x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Trap', kick: P('x--x----x-x-----'), snare: P('----x-------x---'), hihat: P('x-xxx-xxx-xxx-xx'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Drill', kick: P('x--x--x-x--x--x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Lo-fi', kick: P('x---x---x---x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Old School', kick: P('x--x--x-x--x--x-'), snare: P('----x--g----x--g'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'OldSkool', kick: P('x--x--x-x--x--x-'), snare: P('----x--g----x--g'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Modern', kick: P('x-----x-x-----x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: '808', kick: P('x-----x-x-----x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Snappy', kick: P('x--x--x-x--x--x-'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
     ],
     fills: [
-      { name: 'Snare roll', kick: P('x--x------------'), snare: P('----x---x-x-xxxx'), hihat: P('x-x-x-----------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Trap hi-hat', kick: P('x--x------------'), snare: P('----x-----------'), hihat: P('xxxxxxxxxxxxxxxx'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
+      { name: 'Roll', kick: P('x--x------------'), snare: P('----x---x-x-xxxx'), hihat: P('x-x-x-----------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'Hats', kick: P('x--x------------'), snare: P('----x-----------'), hihat: P('xxxxxxxxxxxxxxxx'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
     ]
   },
-
   electronic: {
-    label: 'Electronic',
-    bpm: [110, 150],
+    label: 'Electronic', bpm: [110, 150],
     presets: [
       { name: 'House', kick: P('x---x---x---x---'), snare: P('----x-------x---'), hihat: P('--o---o---o---o-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Techno', kick: P('x---x---x---x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Trance', kick: P('x---x---x---x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Breakbeat', kick: P('x--x--x---x-x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Drum & Bass', kick: P('x--x--x---x-x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'DnB', kick: P('x--x--x---x-x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Dubstep', kick: P('x-------x-------'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Electro', kick: P('x---x---x---x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
       { name: 'Ambient', kick: P('x-------x-------'), snare: P('--------x-------'), hihat: P('x---x---x---x---'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Synthwave', kick: P('x---x---x---x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
+      { name: 'Synthwav', kick: P('x---x---x---x---'), snare: P('----x-------x---'), hihat: P('x-x-x-x-x-x-x-x-'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') }
     ],
     fills: [
-      { name: 'Snare build', kick: P('x---x-----------'), snare: P('----x---x-x-xxxx'), hihat: P('x-x-x-----------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
-      { name: 'Tom run', kick: P('x---x-----------'), snare: P('----------------'), hihat: P('----------------'), tom1: P('--------xx------'), tom2: P('----------xx----'), tom3: P('------------xxxx'), crash: P('c---------------'), ride: P('----------------') }
+      { name: 'Build', kick: P('x---x-----------'), snare: P('----x---x-x-xxxx'), hihat: P('x-x-x-----------'), tom1: P('----------------'), tom2: P('----------------'), tom3: P('----------------'), crash: P('c---------------'), ride: P('----------------') },
+      { name: 'Tom', kick: P('x---x-----------'), snare: P('----------------'), hihat: P('----------------'), tom1: P('--------xx------'), tom2: P('----------xx----'), tom3: P('------------xxxx'), crash: P('c---------------'), ride: P('----------------') }
     ]
   }
 };
@@ -1018,120 +910,110 @@ const STYLES = {
 // ============================================================
 //  UI RENDERING
 // ============================================================
-const stylesEl = document.getElementById('styles');
-const presetsEl = document.getElementById('presets');
-const fillsEl = document.getElementById('fills');
-const tempoSlider = document.getElementById('tempo');
+const styleSelect = document.getElementById('styleSelect');
+const presetsGrid = document.getElementById('presetsGrid');
+const fillsGrid = document.getElementById('fillsGrid');
 const tempoValue = document.getElementById('tempoValue');
 const playBtn = document.getElementById('playBtn');
-const stopBtn = document.getElementById('stopBtn');
 const beatDots = document.querySelectorAll('.beat-dot');
 const infoEl = document.getElementById('info');
 const ledEl = document.getElementById('led');
 const statusRightEl = document.getElementById('statusRight');
 
-function renderStyles() {
-  stylesEl.innerHTML = '';
+function renderStyleSelect() {
+  styleSelect.innerHTML = '';
   Object.entries(STYLES).forEach(([key, s]) => {
-    const btn = document.createElement('button');
-    btn.className = 'style-btn' + (key === currentStyle ? ' active' : '');
-    btn.dataset.style = key;
-    btn.innerHTML = `<div>${s.label}</div><div class="bpm-tag">${s.bpm[0]}–${s.bpm[1]}</div>`;
-    btn.addEventListener('click', () => selectStyle(key));
-    stylesEl.appendChild(btn);
+    const opt = document.createElement('option');
+    opt.value = key;
+    opt.textContent = `${s.label}  (${s.bpm[0]}–${s.bpm[1]} BPM)`;
+    if (key === currentStyle) opt.selected = true;
+    styleSelect.appendChild(opt);
   });
 }
 
 function renderPresets() {
-  presetsEl.innerHTML = '';
+  presetsGrid.innerHTML = '';
   const style = STYLES[currentStyle];
   style.presets.forEach((p, i) => {
-    const chip = document.createElement('button');
-    chip.className = 'preset-chip' + (i === currentPreset ? ' active' : '');
-    chip.innerHTML = `<span class="num">${i + 1}</span><span>${p.name}</span>`;
-    chip.addEventListener('click', () => {
+    const btn = document.createElement('button');
+    btn.className = 'preset-btn' + (i === currentPreset ? ' active' : '');
+    btn.textContent = p.name;
+    btn.title = p.name;
+    btn.addEventListener('click', () => {
       currentPreset = i;
       renderPresets();
       if (isPlaying) updateInfo();
     });
-    presetsEl.appendChild(chip);
+    presetsGrid.appendChild(btn);
   });
 }
 
 function renderFills() {
-  fillsEl.innerHTML = '';
+  fillsGrid.innerHTML = '';
   const style = STYLES[currentStyle];
-  // None option
-  const noneChip = document.createElement('button');
-  noneChip.className = 'fill-chip' + (currentFill === 0 ? ' active' : '');
-  noneChip.innerHTML = `<span>Без перебивки</span><span class="badge">OFF</span>`;
-  noneChip.addEventListener('click', () => {
+
+  const offBtn = document.createElement('button');
+  offBtn.className = 'fill-btn' + (currentFill === 0 ? ' active' : '');
+  offBtn.textContent = 'Без';
+  offBtn.title = 'Без перебивки';
+  offBtn.addEventListener('click', () => {
     currentFill = 0;
     renderFills();
   });
-  fillsEl.appendChild(noneChip);
+  fillsGrid.appendChild(offBtn);
 
   style.fills.forEach((f, i) => {
-    const chip = document.createElement('button');
-    chip.className = 'fill-chip' + (currentFill === i + 1 ? ' active' : '');
-    chip.innerHTML = `<span>${f.name}</span><span class="badge">${i === 0 ? 'A' : 'B'}</span>`;
-    chip.addEventListener('click', () => {
+    const btn = document.createElement('button');
+    btn.className = 'fill-btn' + (currentFill === i + 1 ? ' active' : '');
+    btn.textContent = f.name;
+    btn.title = f.name;
+    btn.addEventListener('click', () => {
       currentFill = i + 1;
       renderFills();
     });
-    fillsEl.appendChild(chip);
+    fillsGrid.appendChild(btn);
   });
 }
 
-function selectStyle(key) {
-  currentStyle = key;
+styleSelect.addEventListener('change', (e) => {
+  currentStyle = e.target.value;
   currentPreset = 0;
   currentFill = 1;
-  const s = STYLES[key];
-  // Auto-adjust BPM
+  const s = STYLES[currentStyle];
   if (currentBPM < s.bpm[0] || currentBPM > s.bpm[1]) {
     currentBPM = Math.round((s.bpm[0] + s.bpm[1]) / 2);
-    tempoSlider.value = currentBPM;
     tempoValue.textContent = currentBPM;
   }
-  document.querySelectorAll('.style-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.style === key);
-  });
   renderPresets();
   renderFills();
   if (isPlaying) updateInfo();
-}
+});
 
 // ============================================================
 //  SCHEDULER
 // ============================================================
 function scheduleStep(step, time, bar) {
   const style = STYLES[currentStyle];
-  // Decide: is this bar a fill bar? (every 4th bar, if fill enabled)
   const isFillBar = currentFill > 0 && (bar % 4) === 3;
-  let pat;
-  if (isFillBar) {
-    pat = style.fills[currentFill - 1];
-  } else {
-    pat = style.presets[currentPreset];
-  }
+  const pat = isFillBar ? style.fills[currentFill - 1] : style.presets[currentPreset];
 
-  // Kick
   const k = pat.kick[step];
   if (k === 1) playKick(time, 1.0, 'normal');
   else if (k === 2) playKick(time, 1.2, 'normal');
 
-  // Snare
   const s = pat.snare[step];
-  if (s === 1) playSnare(time, 0.75, currentStyle === 'jazz' ? 'brush' : (currentStyle === 'metal' ? 'heavy' : (currentStyle === 'latin' ? 'rim' : (currentStyle === 'reggae' ? 'rim' : 'acoustic'))));
+  const snareKind = currentStyle === 'jazz' ? 'brush' :
+                    (currentStyle === 'metal' ? 'heavy' :
+                    ((currentStyle === 'latin' || currentStyle === 'reggae') ? 'rim' : 'acoustic'));
+  if (s === 1) playSnare(time, 0.75, snareKind);
   else if (s === 2) playSnare(time, 0.9, currentStyle === 'metal' ? 'heavy' : 'acoustic');
   else if (s === 'g') playSnare(time, 0.3, currentStyle === 'jazz' ? 'brush' : 'acoustic');
   else if (s === 'r') playSnare(time, 0.55, 'rim');
 
-  // Hi-hat / ride / crash
   const h = pat.hihat[step];
-  if (h === 1) playHiHat(time, 0.22, 'closed', currentStyle === 'jazz' ? 0.7 : 1);
-  else if (h === 2) playHiHat(time, 0.28, 'closed', 1);
+  const hhScale = currentStyle === 'jazz' ? 0.7 : 1;
+  if (h === 1) playHiHat(time, 0.22, 'closed', hhScale);
+  else if (h === 2) playHiHat(time, 0.28, 'closed', hhScale);
   else if (h === 'o') playHiHat(time, 0.25, 'open', 1);
   else if (h === 'p') playHiHat(time, 0.18, 'pedal', 1);
   else if (h === 'r') playHiHat(time, 0.20, 'ride', 1);
@@ -1146,7 +1028,6 @@ function scheduleStep(step, time, bar) {
   if (c === 1) playHiHat(time, 0.35, 'crash', 1);
   else if (c === 2) playHiHat(time, 0.45, 'crash', 1);
 
-  // Toms
   const t1 = pat.tom1[step];
   if (t1 === 1) playTom(time, 0.55, 140);
   else if (t1 === 2) playTom(time, 0.65, 140);
@@ -1159,7 +1040,6 @@ function scheduleStep(step, time, bar) {
   if (t3 === 1) playTom(time, 0.55, 75);
   else if (t3 === 2) playTom(time, 0.65, 75);
 
-  // Beat visual
   const beatInBar = Math.floor(step / 4);
   const delayMs = (time - audioCtx.currentTime) * 1000;
   setTimeout(() => highlightBeat(beatInBar), Math.max(0, delayMs));
@@ -1192,8 +1072,7 @@ function start() {
   nextNoteTime = audioCtx.currentTime + 0.08;
   schedulerTimer = setInterval(scheduler, LOOKAHEAD);
   playBtn.classList.add('playing');
-  playBtn.textContent = '❚❚ Пауза';
-  stopBtn.disabled = false;
+  playBtn.textContent = '■ Стоп';
   ledEl.classList.add('on');
   updateInfo();
 }
@@ -1205,7 +1084,6 @@ function stop() {
   beatDots.forEach(d => d.classList.remove('active'));
   playBtn.classList.remove('playing');
   playBtn.textContent = '▶ Играть';
-  stopBtn.disabled = true;
   ledEl.classList.remove('on');
   infoEl.textContent = 'Готов';
   statusRightEl.textContent = '—';
@@ -1214,26 +1092,45 @@ function stop() {
 function updateInfo() {
   const style = STYLES[currentStyle];
   const preset = style.presets[currentPreset];
-  const fill = currentFill > 0 ? style.fills[currentFill - 1] : null;
   infoEl.textContent = `${style.label} · ${preset.name}`;
-  statusRightEl.textContent = `${currentBPM} BPM${fill ? ' · ' + fill.name : ''}`;
+  statusRightEl.textContent = `${currentBPM} BPM`;
 }
 
 // ============================================================
 //  EVENTS
 // ============================================================
-tempoSlider.addEventListener('input', () => {
-  currentBPM = parseInt(tempoSlider.value);
-  tempoValue.textContent = currentBPM;
-  if (isPlaying) updateInfo();
-});
-
 playBtn.addEventListener('click', () => {
   if (isPlaying) stop(); else start();
 });
-stopBtn.addEventListener('click', stop);
 
-// iOS unlock
+function setBPM(val) {
+  currentBPM = Math.max(40, Math.min(220, val));
+  tempoValue.textContent = currentBPM;
+  if (isPlaying) updateInfo();
+}
+
+document.getElementById('bpmDown').addEventListener('click', () => setBPM(currentBPM - 1));
+document.getElementById('bpmUp').addEventListener('click', () => setBPM(currentBPM + 1));
+
+// Long-press для быстрой регулировки
+function bindLongPress(el, cb) {
+  let timeout, interval;
+  const start = (e) => {
+    e.preventDefault();
+    cb();
+    timeout = setTimeout(() => { interval = setInterval(cb, 60); }, 350);
+  };
+  const stop = () => { clearTimeout(timeout); clearInterval(interval); };
+  el.addEventListener('touchstart', start, { passive: false });
+  el.addEventListener('touchend', stop);
+  el.addEventListener('touchcancel', stop);
+  el.addEventListener('mousedown', start);
+  el.addEventListener('mouseup', stop);
+  el.addEventListener('mouseleave', stop);
+}
+bindLongPress(document.getElementById('bpmDown'), () => setBPM(currentBPM - 1));
+bindLongPress(document.getElementById('bpmUp'), () => setBPM(currentBPM + 1));
+
 document.body.addEventListener('touchstart', () => {
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
 }, { passive: true });
@@ -1241,7 +1138,7 @@ document.body.addEventListener('touchstart', () => {
 // ============================================================
 //  BOOT
 // ============================================================
-renderStyles();
+renderStyleSelect();
 renderPresets();
 renderFills();
 updateInfo();
